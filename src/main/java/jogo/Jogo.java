@@ -42,7 +42,15 @@ public class Jogo {
 	public Jogador getVencedor() { //Pega pela pontuação 
 		if (jogador1.getPontos() > jogador2.getPontos()) return jogador1;
 	    if (jogador2.getPontos() > jogador1.getPontos()) return jogador2;
-	    return null;
+	    
+	    //Empata quem tiver mais celulas
+	    //Pode ser retirado
+	    int celulasJ1 = tabuleiro.contarCelulas(jogador1);
+		int celulasJ2 = tabuleiro.contarCelulas(jogador2);
+
+		if (celulasJ1 > celulasJ2) return jogador1;
+		if (celulasJ2 > celulasJ1) return jogador2;
+		return null;
 	}
 
 	public Tabuleiro getTabuleiro() {
@@ -66,11 +74,11 @@ public class Jogo {
 		} else {
 			jogadorAtual = jogador2;
 		}
-		System.out.println("O jogador que começa é: " + jogadorAtual.getNome());
+		//System.out.println("O jogador que começa é: " + jogadorAtual.getNome());
 	}
 
 	public void distribuirCartas() {
-		Jogador.distribuirCartas(baralho, jogador1, jogador2);
+		Jogador.distribuirCartas(baralho, jogador1, jogador2, random);
 	}
 
 	public void trocarJogador() {

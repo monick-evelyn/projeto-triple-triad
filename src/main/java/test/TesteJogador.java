@@ -4,6 +4,7 @@ import modelo.Carta;
 import modelo.Jogador;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 
 public class TesteJogador {
 
@@ -12,13 +13,13 @@ public class TesteJogador {
 		Jogador elyson = new Jogador("Elyson");
 
 		List<Carta> baralho = new ArrayList<>();
-
+		Random random = new Random();
 		for (int i = 1; i <= 10; i++) {
 			Carta carta = new Carta("Carta" + i, 1, 2, 3, 4);
 			baralho.add(carta);
 		}
 
-		Jogador.distribuirCartas(baralho, clarissa, elyson);
+		Jogador.distribuirCartas(baralho, clarissa, elyson, random);
 
 		System.out.println("Nome: " + clarissa.getNome() + " Pontos: " + clarissa.getPontos());
 		for (Carta carta : clarissa.getMao()) {
