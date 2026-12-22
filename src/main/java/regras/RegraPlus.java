@@ -1,15 +1,14 @@
 package regras;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
 import modelo.Carta;
 import modelo.Celula;
 import modelo.Direcao;
 import modelo.Jogador;
 import modelo.Tabuleiro;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 public class RegraPlus implements Regra {
 

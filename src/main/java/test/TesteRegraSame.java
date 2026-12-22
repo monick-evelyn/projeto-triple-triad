@@ -1,13 +1,12 @@
-package teste;
-
-import java.util.ArrayList;
-import java.util.List;
+package test;
 
 import modelo.Carta;
 import modelo.Jogador;
 import modelo.Tabuleiro;
 import regras.Regra;
 import regras.RegraSame;
+import java.util.ArrayList;
+import java.util.List;
 
 public class TesteRegraSame {
 	private static int falhas = 0;

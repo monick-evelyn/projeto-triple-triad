@@ -1,8 +1,4 @@
-package teste;
-
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Random;
+package test;
 
 import jogo.ConfiguracoesRegras;
 import jogo.Jogo;
@@ -11,6 +7,9 @@ import modelo.Jogador;
 import modelo.Tabuleiro;
 import regras.MotorDeCaptura;
 import regras.Regra;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Random;
 
 public class TesteMotorDeCaptura {
 

@@ -1,6 +1,7 @@
 package modelo;
 
 public class Carta {
+	private int id;
 	private String nome;
 	private String tipo;
 	private int cima; // cima
@@ -9,7 +10,6 @@ public class Carta {
 	private int esquerda; // esquerda
 
 	public Carta(String nome, int cima, int direita, int baixo, int esquerda, String tipo) {
-
 		this.nome = nome;
 		this.cima = validarValor(cima);
 		this.direita = validarValor(direita);
@@ -19,7 +19,6 @@ public class Carta {
 	}
 
 	public Carta(String nome, int cima, int direita, int baixo, int esquerda) {
-
 		this.nome = nome;
 		this.cima = validarValor(cima);
 		this.direita = validarValor(direita);
@@ -56,6 +55,10 @@ public class Carta {
 
 	public String getTipo() {
 		return tipo;
+	}
+
+	public int getId() {
+		return id;
 	}
 
 	@Override

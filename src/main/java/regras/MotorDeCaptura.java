@@ -1,14 +1,13 @@
 package regras;
 
-import java.util.ArrayList;
-import java.util.LinkedHashSet;
-import java.util.List;
-import java.util.Set;
-
 import jogo.ConfiguracoesRegras;
 import modelo.Celula;
 import modelo.Jogador;
 import modelo.Tabuleiro;
+import java.util.ArrayList;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Set;
 
 public class MotorDeCaptura {
 	private List<Regra> regras;

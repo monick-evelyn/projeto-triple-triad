@@ -1,10 +1,9 @@
-package teste;
+package test;
 
 import modelo.Carta;
 import modelo.Jogador;
 import modelo.Tabuleiro;
 import terminal.Tela;
-
 import java.util.ArrayList;
 import java.util.List;
 

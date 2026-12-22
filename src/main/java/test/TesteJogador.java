@@ -1,11 +1,9 @@
-package teste;
-
-import modelo.Jogador;
-
-import java.util.ArrayList;
-import java.util.List;
+package test;
 
 import modelo.Carta;
+import modelo.Jogador;
+import java.util.ArrayList;
+import java.util.List;
 
 public class TesteJogador {
 

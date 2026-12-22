@@ -1,15 +1,14 @@
 package regras;
 
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
-
 import modelo.Carta;
 import modelo.Celula;
 import modelo.Direcao;
 import modelo.Jogador;
 import modelo.Tabuleiro;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
 
 public class RegraSame implements Regra{
 

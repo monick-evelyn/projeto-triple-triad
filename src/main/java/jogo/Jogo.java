@@ -1,14 +1,13 @@
 package jogo;
 
-import java.util.List;
-import java.util.Random;
-
 import modelo.Carta;
 import modelo.Jogador;
 import modelo.Tabuleiro;
 import regras.MotorDeCaptura;
 import terminal.Entrada;
 import terminal.Tela;
+import java.util.List;
+import java.util.Random;
 
 public class Jogo {
 	private Tabuleiro tabuleiro;
@@ -113,6 +112,7 @@ public class Jogo {
 		}
 	}
 
+	@SuppressWarnings("unused")
 	private void jogarTurno() throws Exception {
 		Tela.mostrarRegras(config);
 		Tela.desenharTabuleiro(tabuleiro, jogador1, jogador2);
@@ -141,14 +141,7 @@ public class Jogo {
 			jogador2.abrirCartas(3, random);
 		}
 		sortearPrimeiro();
-		while (!tabuleiro.estaCheio()) {
-			jogarTurno();
-			if (!tabuleiro.estaCheio()) {
-				trocarJogador();
-				Tela.telaDeTroca(jogadorAtual);
-			}
-		}
-		finalizar();
+		
 	}
 
 	public void finalizar() {

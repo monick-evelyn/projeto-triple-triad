@@ -1,6 +1,9 @@
 package ui;
 
+import javafx.scene.Scene;
+
 public class Navegador {
+	/*
     private final Scene cena; //cena = conteudo da janela
     private final List<Carta> baralho;
 
@@ -39,4 +42,5 @@ public class Navegador {
         ResultadoView resultadoView = new ResultadoView(jogo, this);
         cena.setRoot(resultadoView);
     }
+    */
 }

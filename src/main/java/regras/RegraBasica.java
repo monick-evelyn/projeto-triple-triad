@@ -1,13 +1,12 @@
 package regras;
 
-import java.util.ArrayList;
-import java.util.List;
-
 import modelo.Carta;
 import modelo.Celula;
 import modelo.Direcao;
 import modelo.Jogador;
 import modelo.Tabuleiro;
+import java.util.ArrayList;
+import java.util.List;
 
 public class RegraBasica implements Regra {
 

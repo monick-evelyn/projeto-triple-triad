@@ -1,4 +1,4 @@
-package teste;
+package test;
 
 public class TodosOsTestes {
     public static void main(String[] args) throws Exception {
