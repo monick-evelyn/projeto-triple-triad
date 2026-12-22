@@ -4,11 +4,22 @@ public class Carta {
 	private int id;
 	private String nome;
 	private String tipo;
-	private int cima; // cima
-	private int direita; // direita
-	private int baixo; // baixo
-	private int esquerda; // esquerda
+	private int cima; 
+	private int direita; 
+	private int baixo;
+	private int esquerda;
 
+	public Carta(int id, String nome, int cima, int direita, int baixo, int esquerda, String tipo) {
+		this.id = id;
+		this.nome = nome;
+		this.cima = validarValor(cima);
+		this.direita = validarValor(direita);
+		this.baixo = validarValor(baixo);
+		this.esquerda = validarValor(esquerda);
+		this.tipo = tipo;
+	}
+	
+	//CONSTRUTORES ANTIGOS - para rodar o testes
 	public Carta(String nome, int cima, int direita, int baixo, int esquerda, String tipo) {
 		this.nome = nome;
 		this.cima = validarValor(cima);
