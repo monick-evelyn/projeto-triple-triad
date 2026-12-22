@@ -1,11 +1,10 @@
 package jogo;
 
-import java.util.ArrayList;
-import java.util.List;
-
 import regras.Regra;
 import regras.RegraPlus;
 import regras.RegraSame;
+import java.util.ArrayList;
+import java.util.List;
 
 public class ConfiguracoesRegras {
 	private boolean same;

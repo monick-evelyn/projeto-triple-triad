@@ -18,7 +18,6 @@ public class DesenhoCarta {
 				"|" + centralizar(carta.getTipo()) + "|", BORDA };
 	}
 
-	// TODO: Aplicar na regra Tree Open
 	private static String desenharVerso() {
 		String linhaVazia = "|" + espacoLado(LARGURA, "") + "|";
 		String linhaInterrogacao = "|" + centralizar("?") + "|";

@@ -1,6 +1,4 @@
-package teste;
-
-import java.util.List;
+package test;
 
 import jogo.ConfiguracoesRegras;
 import modelo.Carta;
@@ -9,6 +7,7 @@ import modelo.Tabuleiro;
 import regras.MotorDeCaptura;
 import regras.Regra;
 import regras.RegraBasica;
+import java.util.List;
 
 public class TesteCaptura {
 

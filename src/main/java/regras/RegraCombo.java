@@ -1,12 +1,11 @@
 package regras;
 
+import modelo.Celula;
+import modelo.Jogador;
+import modelo.Tabuleiro;
 import java.util.ArrayDeque;
 import java.util.List;
 import java.util.ArrayList;
-
-import modelo.Jogador;
-import modelo.Tabuleiro;
-import modelo.Celula;
 
 public class RegraCombo {
 	private final RegraBasica basica = new RegraBasica();

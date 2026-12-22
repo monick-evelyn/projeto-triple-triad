@@ -1,14 +1,12 @@
 package terminal;
 
+import jogo.ConfiguracoesRegras;
 import modelo.Carta;
 import modelo.Celula;
-import modelo.Tabuleiro;
 import modelo.Jogador;
-
+import modelo.Tabuleiro;
 import java.util.ArrayList;
 import java.util.List;
-
-import jogo.ConfiguracoesRegras;
  
 public class Tela {
 	public static void desenharTabuleiro(Tabuleiro t, Jogador j1, Jogador j2) {

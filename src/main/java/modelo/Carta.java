@@ -1,44 +1,53 @@
 package modelo;
 
 public class Carta {
+	private int id;
 	private String nome;
 	private String tipo;
-	private int lado1; // cima
-	private int lado2; // direita
-	private int lado3; // baixo
-	private int lado4; // esquerda
+	private int cima; 
+	private int direita; 
+	private int baixo;
+	private int esquerda;
 
-	public Carta(String nome, int lado1, int lado2, int lado3, int lado4, String tipo) {
-
+	public Carta(int id, String nome, int cima, int direita, int baixo, int esquerda, String tipo) {
+		this.id = id;
 		this.nome = nome;
-		this.lado1 = validarValor(lado1);
-		this.lado2 = validarValor(lado2);
-		this.lado3 = validarValor(lado3);
-		this.lado4 = validarValor(lado4);
+		this.cima = validarValor(cima);
+		this.direita = validarValor(direita);
+		this.baixo = validarValor(baixo);
+		this.esquerda = validarValor(esquerda);
+		this.tipo = tipo;
+	}
+	
+	//CONSTRUTORES ANTIGOS - para rodar o testes
+	public Carta(String nome, int cima, int direita, int baixo, int esquerda, String tipo) {
+		this.nome = nome;
+		this.cima = validarValor(cima);
+		this.direita = validarValor(direita);
+		this.baixo = validarValor(baixo);
+		this.esquerda = validarValor(esquerda);
 		this.tipo = tipo;
 	}
 
-	public Carta(String nome, int lado1, int lado2, int lado3, int lado4) {
-
+	public Carta(String nome, int cima, int direita, int baixo, int esquerda) {
 		this.nome = nome;
-		this.lado1 = validarValor(lado1);
-		this.lado2 = validarValor(lado2);
-		this.lado3 = validarValor(lado3);
-		this.lado4 = validarValor(lado4);
+		this.cima = validarValor(cima);
+		this.direita = validarValor(direita);
+		this.baixo = validarValor(baixo);
+		this.esquerda = validarValor(esquerda);
 		this.tipo = "";
 	}
 
 	public int getLado(Direcao direcao) {
 		switch (direcao) {
 		case CIMA:
-			return lado1;
-
+			return cima;
 		case DIREITA:
-			return lado2;
+			return direita;
 		case BAIXO:
-			return lado3;
+			return baixo;
 		case ESQUERDA:
-			return lado4;
+			return esquerda;
 		default:
 			throw new IllegalArgumentException("ERRO: Não existe um lado para essa direção");
 		}
@@ -59,10 +68,14 @@ public class Carta {
 		return tipo;
 	}
 
+	public int getId() {
+		return id;
+	}
+
 	@Override
 	public String toString() {
-		return "Carta: " + nome + " | Tipo: " + tipo + " | Cima: " + lado1 + " | Direita: " + lado2 + " | Baixo: "
-				+ lado3 + " | Esquerda: " + lado4;
+		return "Carta: " + nome + " | Tipo: " + tipo + " | Cima: " + cima + " | Direita: " + direita + " | Baixo: "
+				+ baixo + " | Esquerda: " + esquerda;
 	}
 
 }

@@ -1,4 +1,4 @@
-package teste;
+package test;
 
 import modelo.Carta;
 import modelo.Jogador;

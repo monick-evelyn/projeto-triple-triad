@@ -1,12 +1,12 @@
-package teste;
+package test;
 
 import modelo.Carta;
 import modelo.Jogador;
 import modelo.Tabuleiro;
 import terminal.Tela;
-
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 
 public class TesteTela {
 
@@ -30,7 +30,8 @@ public class TesteTela {
 		Jogador j1=new Jogador("Clarissa");
 		Jogador j2=new Jogador("Elyson");
 		
-		Jogador.distribuirCartas(baralho, j1, j2);
+		Random random = new Random();
+		Jogador.distribuirCartas(baralho, j1, j2, random);
 		Carta carta1=j2.getMao().get(0);
 		Carta carta2=j1.getMao().get(2);
 		

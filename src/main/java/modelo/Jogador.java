@@ -34,9 +34,9 @@ public class Jogador {
 		return pontos;
 	}
 
-	public static void distribuirCartas(List<Carta> baralho, Jogador jogador1, Jogador jogador2) {
+	public static void distribuirCartas(List<Carta> baralho, Jogador jogador1, Jogador jogador2, Random random) {
 
-		if (baralho == null || baralho.size() < 10) {
+		if (baralho == null || random == null) {
 			throw new IllegalArgumentException("Erro: Quantidade de cartas insuficientes");
 		}
 
@@ -53,10 +53,11 @@ public class Jogador {
 		for (int i = TAMANHO_MAO; i < 10; i++) {
 			jogador2.mao.add(cartasEmbaralhadas.get(i));
 		}
+		/*
 		jogador1.abertas.clear();
 		jogador2.abertas.clear();
 		jogador1.cartasAbertasDefinidas = false;
-		jogador2.cartasAbertasDefinidas = false;
+		jogador2.cartasAbertasDefinidas = false;*/
 	}
 
 	public Carta jogarCarta(int indice) {
