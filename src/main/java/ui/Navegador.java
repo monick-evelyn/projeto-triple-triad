@@ -3,9 +3,14 @@ package ui;
 import javafx.scene.control.Label;
 import javafx.scene.control.Button;
 import javafx.scene.layout.VBox;
+import jogo.ConfiguracoesRegras;
+import jogo.Jogo;
 import javafx.geometry.Pos;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
+import javafx.scene.control.Alert;
+
 import javafx.scene.Scene;
 import modelo.Carta;
 
@@ -29,7 +34,7 @@ public class Navegador {
     }
 
     public void irParaCadastro() {
-        mostrarTelaProvisoria("Cadastro de jogadores");
+        cena.setRoot(new CadastroView(this));
     }
 
     public void irParaRegras() {
@@ -53,21 +58,30 @@ public class Navegador {
     cena.setRoot(tela);
 }
 
-    /*public void novaPartida(String nome1, String nome2) {
-        baralho = new ArrayList<>(baralho);
+    public void novaPartida(String nome1, String nome2) {
+        List<Carta> copiaBaralho = new ArrayList<>(baralho);
+
         ConfiguracoesRegras config = new ConfiguracoesRegras();
         Random random = new Random();
     
-        Jogo jogo = new Jogo(nome1, nome2, baralho, config, random);
+        Jogo jogo = new Jogo(nome1, nome2, copiaBaralho, config, random);
     
-        jogo.iniciar();
-        cena.setRoot(new PartidaView(jogo, this));
+        try{
+            jogo.iniciar();
+            cena.setRoot(new PartidaView(jogo, this));
+        } catch (Exception e) {
+            Alert alerta = new Alert(Alert.AlertType.ERROR);            alerta.setTitle("Erro!");
+            alerta.setHeaderText("Não foi possível iniciar a partida");
+            alerta.setContentText(e.getMessage());
+            alerta.showAndWait();
+        }
+        
     }
     
-    public void irParaResultado(Jogo jogo) {
+    /*public void irParaResultado(Jogo jogo) {
         ResultadoView resultadoView = new ResultadoView(jogo, this);
         cena.setRoot(resultadoView);
-    }
-     */
+    }*/
+     
     
 }
