@@ -1,46 +1,73 @@
 package ui;
 
+import javafx.scene.control.Label;
+import javafx.scene.control.Button;
+import javafx.scene.layout.VBox;
+import javafx.geometry.Pos;
+import java.util.ArrayList;
+import java.util.List;
 import javafx.scene.Scene;
+import modelo.Carta;
 
 public class Navegador {
-	/*
-    private final Scene cena; //cena = conteudo da janela
+
+    private final Scene cena;
     private final List<Carta> baralho;
 
-    public Navegador(Scene cena, List<Carta> baralho) {
+    public Navegador(Scene cena) {
         this.cena = cena;
-        this.baralho = baralho;
+        this.baralho = new ArrayList<>();
     }
 
-    public void irParaMenu() { 
-        MenuView menuView = new MenuView(this);
-        cena.setRoot(menuView); 
+    public void irParaMenu() {
+        cena.setRoot(new MenuView(this));
+    }
+
+    public void carregarBaralho(List<Carta> cartas) {
+        this.baralho.clear();
+        this.baralho.addAll(cartas);
     }
 
     public void irParaCadastro() {
-        CadastroView cadastroView = new CadastroView(this);
-        cena.setRoot(cadastroView);
+        mostrarTelaProvisoria("Cadastro de jogadores");
     }
 
     public void irParaRegras() {
-        RegrasView regrasView = new RegrasView(this);
-        cena.setRoot(regrasView);
+        mostrarTelaProvisoria("Regras do jogo");
     }
 
-    public void novaPartida(String nome1, String nome2) {
+    private void mostrarTelaProvisoria(String titulo) {
+    VBox tela = new VBox(20);
+    tela.setAlignment(Pos.CENTER);
+    tela.getStyleClass().add("menu");
+
+    Label mensagem = new Label(titulo + " - Em desenvolvimento");
+    mensagem.getStyleClass().add("menu-titulo");
+
+    Button btnVoltar = new Button("Voltar");
+    btnVoltar.getStyleClass().add("menu-botao");
+    btnVoltar.setOnAction(e -> irParaMenu());
+
+    tela.getChildren().addAll(mensagem, btnVoltar);
+
+    cena.setRoot(tela);
+}
+
+    /*public void novaPartida(String nome1, String nome2) {
         baralho = new ArrayList<>(baralho);
         ConfiguracoesRegras config = new ConfiguracoesRegras();
         Random random = new Random();
-
+    
         Jogo jogo = new Jogo(nome1, nome2, baralho, config, random);
-
+    
         jogo.iniciar();
         cena.setRoot(new PartidaView(jogo, this));
     }
-
+    
     public void irParaResultado(Jogo jogo) {
         ResultadoView resultadoView = new ResultadoView(jogo, this);
         cena.setRoot(resultadoView);
     }
-    */
+     */
+    
 }

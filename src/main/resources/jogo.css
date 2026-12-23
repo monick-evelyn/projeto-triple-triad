@@ -1,0 +1,29 @@
+.menu {
+    -fx-background-color: #4A3B5E;
+    -fx-padding: 40px;
+}
+
+.menu-titulo {
+    -fx-font-size: 42px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #C9AE6A;
+}
+
+.menu-botao {
+    -fx-background-color: #231A36;
+    -fx-text-fill: #F3E4BC;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-border-color: #C9AE6A;
+    -fx-border-width: 2px;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-pref-width: 250px;
+    -fx-pref-height: 50px;
+    -fx-cursor: hand;
+}
+
+.menu-botao:hover {
+    -fx-background-color: #C9AE6A;
+    -fx-text-fill: #231A36;
+}
