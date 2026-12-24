@@ -1,3 +1,5 @@
+/* T3 - Menu principal */
+
 .menu {
     -fx-background-color: #4A3B5E;
     -fx-padding: 40px;
@@ -27,6 +29,8 @@
     -fx-background-color: #C9AE6A;
     -fx-text-fill: #231A36;
 }
+
+/* T4 - Cadastro de jogadores */
 
 .painel-jogador1 {
     -fx-background-color: #A8C8F0;
