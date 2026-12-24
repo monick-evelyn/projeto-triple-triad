@@ -22,7 +22,7 @@ public class TripleTriadApp extends Application {
         Navegador navegador = new Navegador(cena);
         List<Carta> baralho = LeitorCSV.lerDoRecurso("/cards.csv");
 
-navegador.carregarBaralho(baralho);
+        navegador.carregarBaralho(baralho);
         
         navegador.irParaMenu();
         palco.setTitle("Triple Triad");
