@@ -64,3 +64,65 @@
     -fx-font-size: 22px;
     -fx-text-fill: #F3E4BC;
 }
+/* T9 - Tela de regras */
+
+.regras {
+    -fx-background-color: #4A3B5E;
+    -fx-padding: 30px;
+}
+
+.regra-aba {
+    -fx-background-color: #231A36;
+    -fx-text-fill: #F3E4BC;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 25px;
+    -fx-border-radius: 25px;
+    -fx-border-color: #C9AE6A;
+    -fx-padding: 8px 18px;
+    -fx-cursor: hand;
+}
+
+.regra-aba:hover {
+    -fx-background-color: #665477;
+}
+
+.regra-aba:selected {
+    -fx-background-color: #C9AE6A;
+    -fx-text-fill: #231A36;
+}
+
+.regra-painel {
+    -fx-background-color: #231A36;
+    -fx-background-radius: 12px;
+    -fx-border-radius: 12px;
+    -fx-border-color: #C9AE6A;
+    -fx-padding: 25px;
+    -fx-max-width: 650px;
+    -fx-min-height: 210px;
+}
+
+.regra-titulo {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #C9AE6A;
+}
+
+.regra-descricao {
+    -fx-font-size: 16px;
+    -fx-text-fill: #F3E4BC;
+    -fx-text-alignment: center;
+}
+
+.regra-exemplo {
+    -fx-font-size: 15px;
+    -fx-text-fill: #C9AE6A;
+    -fx-text-alignment: center;
+}
+
+.regra-rodape {
+    -fx-font-size: 14px;
+    -fx-text-fill: #F3E4BC;
+    -fx-text-alignment: center;
+    -fx-max-width: 650px;
+}

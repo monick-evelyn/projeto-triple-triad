@@ -1,16 +1,11 @@
 package ui;
 
-import javafx.scene.control.Label;
-import javafx.scene.control.Button;
-import javafx.scene.layout.VBox;
 import jogo.ConfiguracoesRegras;
 import jogo.Jogo;
-import javafx.geometry.Pos;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 import javafx.scene.control.Alert;
-
 import javafx.scene.Scene;
 import modelo.Carta;
 
@@ -38,25 +33,8 @@ public class Navegador {
     }
 
     public void irParaRegras() {
-        mostrarTelaProvisoria("Regras do jogo");
+        cena.setRoot(new RegrasView(this));
     }
-
-    private void mostrarTelaProvisoria(String titulo) {
-    VBox tela = new VBox(20);
-    tela.setAlignment(Pos.CENTER);
-    tela.getStyleClass().add("menu");
-
-    Label mensagem = new Label(titulo + " - Em desenvolvimento");
-    mensagem.getStyleClass().add("menu-titulo");
-
-    Button btnVoltar = new Button("Voltar");
-    btnVoltar.getStyleClass().add("menu-botao");
-    btnVoltar.setOnAction(e -> irParaMenu());
-
-    tela.getChildren().addAll(mensagem, btnVoltar);
-
-    cena.setRoot(tela);
-}
 
     public void novaPartida(String nome1, String nome2) {
         List<Carta> copiaBaralho = new ArrayList<>(baralho);
