@@ -1,3 +1,5 @@
+/* T3 - Menu principal */
+
 .menu {
     -fx-background-color: #4A3B5E;
     -fx-padding: 40px;
@@ -27,6 +29,47 @@
     -fx-background-color: #C9AE6A;
     -fx-text-fill: #231A36;
 }
+
+/* T4 - Cadastro de jogadores */
+
+.painel-jogador1 {
+    -fx-background-color: #A8C8F0;
+    -fx-border-color: #3D6FC4;
+    -fx-border-width: 2px;
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+    -fx-padding: 25px;
+    -fx-pref-width: 250px;
+}
+
+.painel-jogador2 {
+    -fx-background-color: #F2B3AA;
+    -fx-border-color: #C8453D;
+    -fx-border-width: 2px;
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+    -fx-padding: 25px;
+    -fx-pref-width: 250px;
+}
+
+.painel-jogador1 .label,
+.painel-jogador2 .label {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #231A36;
+}
+
+.menu-botao:disabled {
+    -fx-opacity: 0.5;
+    -fx-cursor: default;
+}
+
+.partida-texto {
+    -fx-font-size: 22px;
+    -fx-text-fill: #F3E4BC;
+}
+
+/* T5 - Componente CartaView */
 
 .carta {
     -fx-background-color: #231A36;
@@ -87,6 +130,7 @@
     -fx-border-width: 2px;
     -fx-effect: dropshadow(gaussian, #C9AE6A, 12, 0.5, 0, 0);
 }
+
 .carta-valores {
     -fx-background-color: #231A36;
     -fx-background-radius: 4px;
