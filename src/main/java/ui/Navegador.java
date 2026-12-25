@@ -56,10 +56,12 @@ public class Navegador {
         
     }
     
-    /*public void irParaResultado(Jogo jogo) {
+    public void irParaResultado(Jogo jogo) {
+    	System.out.println("Resultado");
+    	/* TODO: Descomentar quando resultadoView estiver pronto (T9)
         ResultadoView resultadoView = new ResultadoView(jogo, this);
         cena.setRoot(resultadoView);
-    }*/
-     
+        */
+    }
     
 }

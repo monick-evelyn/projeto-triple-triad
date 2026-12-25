@@ -1,45 +1,118 @@
 package ui;
+
+import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.geometry.Pos;
 import javafx.scene.control.Label;
 import javafx.scene.control.Button;
 import jogo.Jogo;
+import modelo.Jogador;
 
-public class PartidaView extends VBox {
-    private final Jogo jogo;
-    private final Navegador navegador;
+public class PartidaView extends BorderPane {
+	private final Jogo jogo;
+	private final Navegador navegador;
+	private final TabuleiroView tabuleiro;
+	private final MaoView mao1;
+	private final MaoView mao2;
+	private final Label placar1 = new Label();
+	private final Label placar2 = new Label();
+	private final Label vez = new Label();
+	private final Label aviso = new Label();
+	private int cartaEscolhida = -1;
 
-    public PartidaView(Jogo jogo, Navegador navegador) {
-        this.jogo = jogo;
-        this.navegador = navegador;
-        this.setAlignment(Pos.CENTER);
-        this.setSpacing(20);
-        this.getStyleClass().add("menu");
+	public PartidaView(Jogo jogo, Navegador navegador) {
+		this.jogo = jogo;
+		this.navegador = navegador;
+		this.getStyleClass().add("menu");
 
-        Label titulo = new Label("PARTIDA INICIADA");
-        titulo.getStyleClass().add("menu-titulo");
+		this.tabuleiro = new TabuleiroView(posicao -> aoClicarCelula(posicao));
+		mao1 = new MaoView(i -> aoClicarCarta(jogo.getJogador1(), i));
+		mao2 = new MaoView(i -> aoClicarCarta(jogo.getJogador2(), i));
 
-        Label jogadores = new Label(
-            jogo.getJogador1().getNome()+" VS "+
-            jogo.getJogador2().getNome()
-        );
-        jogadores.getStyleClass().add("partida-texto");
-        Label primeiroJogador=new Label(
-            jogo.getJogadorAtual().getNome()+" começa a partida!"
-        );
-        primeiroJogador.getStyleClass().add("partida-texto");
+		// TOPO: placar + vez
+		placar1.getStyleClass().add("placar");
+		placar2.getStyleClass().add("placar");
+		vez.getStyleClass().add("menu-titulo");
+		aviso.getStyleClass().add("partida-texto");
 
-        Button btnVoltar = new Button("voltar ao menu");
-        btnVoltar.getStyleClass().add("menu-botao");
-        btnVoltar.setOnAction(e -> navegador.irParaMenu());
+		VBox centroTopo = new VBox(4, vez, aviso);
+		centroTopo.setAlignment(Pos.CENTER);
 
-        this.getChildren().addAll(
-            titulo,
-            jogadores,
-            primeiroJogador,
-            btnVoltar
-        );
+		Label nome1 = new Label(jogo.getJogador1().getNome() + " · azul");
+		nome1.getStyleClass().add("partida-texto");
+		Label nome2 = new Label(jogo.getJogador2().getNome() + " · vermelho");
+		nome2.getStyleClass().add("partida-texto");
 
-    }
-    
+		HBox topo = new HBox(40, new HBox(12, placar1, nome1), 
+				centroTopo, 
+				new HBox(12, nome2, placar2));
+		
+		topo.setAlignment(Pos.CENTER);
+
+		setTop(topo);
+		setCenter(tabuleiro);
+		setLeft(mao1);
+		setRight(mao2);
+
+		// BASE: regras ativas + nova partida
+		Label regras = new Label("Same · Plus · Combo · Three Open");
+		regras.getStyleClass().add("partida-texto");
+		Button nova = new Button("Nova partida");
+		nova.getStyleClass().add("menu-botao");
+		nova.setOnAction(e -> navegador.irParaCadastro());
+
+		BorderPane base = new BorderPane();
+		base.setLeft(regras);
+		base.setRight(nova);
+		setBottom(base);
+
+		atualizar();
+	}
+
+	private void aoClicarCelula(int posicao){
+		if (cartaEscolhida < 0) {
+			aviso.setText("Escolha uma carta primeiro.");
+			return;
+		}
+
+		try {
+			jogo.jogar(cartaEscolhida, posicao);
+		} catch (Exception e) {
+			aviso.setText(e.getMessage());
+			return;
+		}
+		
+		cartaEscolhida = -1;
+		atualizar();
+		
+		//Vai para tela de resultado
+		if (jogo.terminou()) {
+			navegador.irParaResultado(jogo);
+		}
+	}
+
+	private void aoClicarCarta(Jogador dono, int indice) {
+		if (dono != jogo.getJogadorAtual()) {
+			return; // só a mão de quem joga reage
+		}
+
+		cartaEscolhida = indice;
+		aviso.setText("");
+		atualizar();
+	}
+
+	private void atualizar() {
+		boolean vezDoJ1 = jogo.getJogadorAtual() == jogo.getJogador1();
+		boolean threeOpenAtiva = jogo.getConfig().isThreeOpen();
+
+		tabuleiro.atualizar(jogo);
+		mao1.atualizar(jogo.getJogador1(), true, vezDoJ1, threeOpenAtiva, vezDoJ1 ? cartaEscolhida : -1);
+		mao2.atualizar(jogo.getJogador2(), false, !vezDoJ1, threeOpenAtiva, vezDoJ1 ? -1 : cartaEscolhida);
+
+		placar1.setText(String.valueOf(jogo.getJogador1().getPontos()));
+		placar2.setText(String.valueOf(jogo.getJogador2().getPontos()));
+
+		vez.setText("VEZ DE " + jogo.getJogadorAtual().getNome().toUpperCase());
+	}
 }

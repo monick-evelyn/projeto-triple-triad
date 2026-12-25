@@ -68,6 +68,7 @@
     -fx-font-size: 22px;
     -fx-text-fill: #F3E4BC;
 }
+
 /* T9 - Tela de regras */
 
 .regras {
@@ -199,5 +200,28 @@
 }
 
 .carta .carta-valores .label {
+    -fx-text-fill: #F3E4BC;
+}
+
+/* T6 - Tabuleiro */
+
+.celula {
+    -fx-background-color: #231A3673;
+    -fx-border-color: #C9AE6A;
+    -fx-border-width: 2px;
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+    -fx-cursor: hand;
+}
+
+.celula:hover {
+    -fx-background-color: #C9AE6A40;
+}
+
+/* T7 - Tela da partida */
+
+.placar {
+    -fx-font-size: 54px;
+    -fx-font-weight: bold;
     -fx-text-fill: #F3E4BC;
 }
