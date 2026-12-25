@@ -85,7 +85,11 @@ public class PartidaView extends BorderPane {
 		
 		cartaEscolhida = -1;
 		atualizar();
-		navegador.irParaResultado(jogo);
+		
+		//Vai para tela de resultado
+		if (jogo.terminou()) {
+			navegador.irParaResultado(jogo);
+		}
 	}
 
 	private void aoClicarCarta(Jogador dono, int indice) {
