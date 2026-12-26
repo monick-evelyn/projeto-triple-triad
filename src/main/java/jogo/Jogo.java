@@ -136,14 +136,11 @@ public class Jogo {
 	    return config;
 	}
 	
-	//TODO: Mostrar mensagems de combo
-	public void getRegrasAtivas() {
-		return;
+	public List<String> getRegrasAtivadas() {
+		return motor.getRegrasAtivadas();
 	}
-	
-	public void getCapturasEmCadeia() {
-		return;
+
+	public int getCapturasEmCadeia() {
+		return motor.getCapturasEmCadeia();
 	}
-	
-	
 }

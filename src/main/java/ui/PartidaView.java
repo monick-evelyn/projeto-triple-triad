@@ -3,6 +3,9 @@ package ui;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
+
+import java.util.List;
+
 import javafx.geometry.Pos;
 import javafx.scene.control.Label;
 import javafx.scene.control.Button;
@@ -65,11 +68,14 @@ public class PartidaView extends BorderPane {
 		Button nova = new Button("Nova partida");
 		nova.getStyleClass().add("menu-botao");
 		nova.setOnAction(e -> navegador.irParaCadastro());
-
+		
+		aviso.setText(jogo.getJogadorAtual().getNome() + " foi sorteado para começar.");
+		
 		btnRevelar.setText("Mostrar minha mão");
 		btnRevelar.getStyleClass().add("botao-revelar");
 		btnRevelar.setOnAction(e -> {
 			maoRevelada = true;
+			aviso.setText("Escolha uma carta da sua mão.");
 			atualizar();
 		});
 
@@ -93,8 +99,9 @@ public class PartidaView extends BorderPane {
 			return;
 		}
 
+		List<Integer> capturadas;
 		try {
-			jogo.jogar(cartaEscolhida, posicao);
+			capturadas = jogo.jogar(cartaEscolhida, posicao);
 		} catch (Exception e) {
 			aviso.setText(e.getMessage());
 			return;
@@ -103,6 +110,7 @@ public class PartidaView extends BorderPane {
 		cartaEscolhida = -1;
 		maoRevelada = false;  //mão fecha pro próximo jogador
 		atualizar();
+		aviso.setText(descreverJogada(capturadas.size())); 
 		
 		//Vai para tela de resultado
 		if (jogo.terminou()) {
@@ -116,7 +124,8 @@ public class PartidaView extends BorderPane {
 		}
 
 		cartaEscolhida = indice;
-		aviso.setText("");
+		String nomeCarta = dono.getMao().get(indice).getNome();
+		aviso.setText(nomeCarta + " selecionada. Clique numa casa vazia.");
 		atualizar();
 	}
 
@@ -139,5 +148,14 @@ public class PartidaView extends BorderPane {
 		placar2.setText(String.valueOf(jogo.getJogador2().getPontos()));
 
 		vez.setText("VEZ DE " + jogo.getJogadorAtual().getNome().toUpperCase());
+	}
+	
+	private String descreverJogada(int totalCapturadas) {
+		if (totalCapturadas == 0) {
+			return "Nenhuma captura.";
+		}
+		String regras = String.join(" + ", jogo.getRegrasAtivadas());   //Ex.: "Básica + Combo"
+		String cartas = (totalCapturadas == 1) ? "1 carta capturada." : totalCapturadas + " cartas capturadas.";
+		return regras + ": " + cartas;
 	}
 }
