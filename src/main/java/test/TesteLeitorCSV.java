@@ -1,6 +1,5 @@
 package test;
 
-import java.io.InputStream;
 import java.util.List;
 
 import dados.LeitorCSV;  

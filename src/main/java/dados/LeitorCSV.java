@@ -7,9 +7,6 @@ import java.io.InputStreamReader;
 
 import modelo.Carta;
 import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.nio.file.NoSuchFileException;
-import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -17,13 +14,11 @@ public class LeitorCSV {
 
 	private static final int MINIMO_CARTAS = 10;
 
-	// 1) Lê de um arquivo do disco. Pode manter para os testes.
 	public static List<Carta> ler(InputStream in) throws FileNotFoundException {
 		BufferedReader leitor = new BufferedReader(new InputStreamReader(in, StandardCharsets.UTF_16));
 		return converter(leitor.lines().toList());
 	}
 
-	// 2) NOVO: lê de dentro do projeto (src/main/resources). É o que o JavaFX usa.
 	public static List<Carta> lerDoRecurso(String caminho) {
 		try (InputStream in = LeitorCSV.class.getResourceAsStream(caminho)) {
 			if (in == null) {
@@ -61,18 +56,6 @@ public class LeitorCSV {
 		}
 		
 		return cartas;
-	}
-
-	private static List<String> lerLinhas(String caminho) {
-		try {
-			return Files.readAllLines(Path.of(caminho), StandardCharsets.UTF_16);
-		} catch (NoSuchFileException e) {
-			System.out.println("Erro: arquivo de cartas não encontrado em " + caminho);
-		} catch (Exception e) {
-			System.out.println("Erro ao ler " + caminho + ": " + e.getMessage());
-		}
-		System.exit(1);
-		return List.of(); // nunca chega aqui
 	}
 
 	private static Carta converterLinha(String linha) {
