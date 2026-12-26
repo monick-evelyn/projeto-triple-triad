@@ -10,7 +10,7 @@ import jogo.Jogo;
 import modelo.Jogador;
 
 public class ResultadoView extends StackPane {
-    public ResultadoView(Jogo jogo, Navegador nav) {
+    public ResultadoView(Jogo jogo, Navegador navegador) {
         getStyleClass().add("tela");
         
         Jogador j1 = jogo.getJogador1();
@@ -39,11 +39,11 @@ public class ResultadoView extends StackPane {
 
         Button denovo = new Button("Jogar novamente");
         denovo.getStyleClass().add("menu-botao");
-        denovo.setOnAction(e -> nav.novaPartida(j1.getNome(), j2.getNome()));
+        denovo.setOnAction(e -> navegador.novaPartida(j1.getNome(), j2.getNome()));
         
         Button menu = new Button("Voltar ao menu");
         menu.getStyleClass().add("menu-botao");
-        menu.setOnAction(e -> nav.irParaMenu());
+        menu.setOnAction(e -> navegador.irParaMenu());
 
         VBox cartao = new VBox(18, titulo, placar, new HBox(14, denovo, menu));
         cartao.setAlignment(Pos.CENTER);

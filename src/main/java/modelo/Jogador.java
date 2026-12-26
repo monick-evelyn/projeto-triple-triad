@@ -36,12 +36,16 @@ public class Jogador {
 
 	public static void distribuirCartas(List<Carta> baralho, Jogador jogador1, Jogador jogador2, Random random) {
 
-		if (baralho == null || random == null) {
+		if (baralho == null || baralho.size() < 10) {
 			throw new IllegalArgumentException("Erro: Quantidade de cartas insuficientes");
+		}
+		
+		if (random == null) {
+			throw new IllegalArgumentException("Erro: Random não pode ser nulo");
 		}
 
 		List<Carta> cartasEmbaralhadas = new ArrayList<>(baralho);
-		Collections.shuffle(cartasEmbaralhadas, new Random(42));
+		Collections.shuffle(cartasEmbaralhadas, random);
 
 		jogador1.mao.clear();
 		jogador2.mao.clear();
