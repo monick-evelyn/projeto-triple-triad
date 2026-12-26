@@ -1,0 +1,284 @@
+.root {
+	-fx-font-family: "Georgia";
+}
+
+/* T3 - Menu principal */
+
+.menu {
+    -fx-background-color: #4A3B5E;
+    -fx-padding: 40px;
+}
+
+.menu-titulo {
+    -fx-font-size: 42px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #C9AE6A;
+}
+
+.menu-botao {
+    -fx-background-color: #231A36;
+    -fx-text-fill: #F3E4BC;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-border-color: #C9AE6A;
+    -fx-border-width: 2px;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-pref-width: 250px;
+    -fx-pref-height: 50px;
+    -fx-cursor: hand;
+}
+
+.menu-botao:hover {
+    -fx-background-color: #C9AE6A;
+    -fx-text-fill: #231A36;
+}
+
+/* T4 - Cadastro de jogadores */
+
+.painel-jogador1 {
+    -fx-background-color: #A8C8F0;
+    -fx-border-color: #3D6FC4;
+    -fx-border-width: 2px;
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+    -fx-padding: 25px;
+    -fx-pref-width: 250px;
+}
+
+.painel-jogador2 {
+    -fx-background-color: #F2B3AA;
+    -fx-border-color: #C8453D;
+    -fx-border-width: 2px;
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+    -fx-padding: 25px;
+    -fx-pref-width: 250px;
+}
+
+.painel-jogador1 .label,
+.painel-jogador2 .label {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #231A36;
+}
+
+.menu-botao:disabled {
+    -fx-opacity: 0.5;
+    -fx-cursor: default;
+}
+
+.partida-texto {
+    -fx-font-size: 20px;
+    -fx-text-fill: #F3E4BC;
+}
+
+/* T9 - Tela de regras */
+
+.regras {
+    -fx-background-color: #4A3B5E;
+    -fx-padding: 30px;
+}
+
+.regra-aba {
+    -fx-background-color: #231A36;
+    -fx-text-fill: #F3E4BC;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 25px;
+    -fx-border-radius: 25px;
+    -fx-border-color: #C9AE6A;
+    -fx-padding: 8px 18px;
+    -fx-cursor: hand;
+}
+
+.regra-aba:hover {
+    -fx-background-color: #665477;
+}
+
+.regra-aba:selected {
+    -fx-background-color: #C9AE6A;
+    -fx-text-fill: #231A36;
+}
+
+.regra-painel {
+    -fx-background-color: #231A36;
+    -fx-background-radius: 12px;
+    -fx-border-radius: 12px;
+    -fx-border-color: #C9AE6A;
+    -fx-padding: 25px;
+    -fx-max-width: 650px;
+    -fx-min-height: 210px;
+}
+
+.regra-titulo {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #C9AE6A;
+}
+
+.regra-descricao {
+    -fx-font-size: 16px;
+    -fx-text-fill: #F3E4BC;
+    -fx-text-alignment: center;
+}
+
+.regra-exemplo {
+    -fx-font-size: 15px;
+    -fx-text-fill: #C9AE6A;
+    -fx-text-alignment: center;
+}
+
+.regra-rodape {
+    -fx-font-size: 14px;
+    -fx-text-fill: #F3E4BC;
+    -fx-text-alignment: center;
+    -fx-max-width: 650px;
+}
+/* T5 - Componente CartaView */
+
+.carta {
+    -fx-background-color: #231A36;
+    -fx-border-color: #C9AE6A;
+    -fx-border-width: 2px;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-padding: 4px;
+    -fx-min-width: 104px;
+    -fx-pref-width: 104px;
+    -fx-max-width: 104px;
+    -fx-min-height: 130px;
+    -fx-pref-height: 130px;
+    -fx-max-height: 130px;
+}
+
+.carta:jogador1 {
+    -fx-background-color: #A8C8F0;
+    -fx-border-color: #3D6FC4;
+}
+
+.carta:jogador2 {
+    -fx-background-color: #F2B3AA;
+    -fx-border-color: #C8453D;
+}
+
+.carta-nome {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+
+.carta-id {
+    -fx-font-size: 10px;
+}
+
+.carta-valores .label {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.carta .label {
+    -fx-text-fill: #F3E4BC;
+}
+
+.carta:jogador1 .label,
+.carta:jogador2 .label {
+    -fx-text-fill: #231A36;
+}
+
+.carta .carta-verso {
+    -fx-font-size: 36px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #C9AE6A;
+}
+
+.carta:selecionada {
+    -fx-border-color: #C9AE6A;
+    -fx-border-width: 2px;
+    -fx-effect: dropshadow(gaussian, #C9AE6A, 12, 0.5, 0, 0);
+}
+
+.carta-valores {
+    -fx-background-color: #231A36;
+    -fx-background-radius: 4px;
+    -fx-padding: 1px;
+	-fx-background-radius: 6px;
+}
+
+.carta .carta-valores .label {
+    -fx-text-fill: #F3E4BC;
+	-fx-font-size: 12px;
+}
+
+/* T6 - Tabuleiro */
+
+.celula {
+    -fx-background-color: #231A3673;
+    -fx-border-color: #C9AE6A;
+    -fx-border-width: 2px;
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+    -fx-cursor: hand;
+}
+
+.celula:hover {
+    -fx-background-color: #C9AE6A40;
+}
+
+/* T7 - Tela da partida */
+
+.placar {
+    -fx-font-size: 54px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #F3E4BC;
+}
+
+.placar-azul {
+	-fx-text-fill: #A8C8F0;
+}
+
+.placar-vermelho {
+	-fx-text-fill: #F2B3AA;
+}
+
+/* T9 - Resultado */
+.tela { 
+	-fx-background-color: #4A3B5E; 
+	-fx-border-color: #C9AE6A; 
+	-fx-border-width: 3; 
+	-fx-padding: 24; 
+}
+	
+.titulo { 
+	-fx-font-family: "Georgia"; 
+	-fx-font-size: 52px; -fx-text-fill: #F3E4BC; 
+}
+
+.titulo-secao { 
+	-fx-font-family: "Georgia"; 
+	-fx-font-size: 40px; 
+	-fx-text-fill: #F3E4BC; 
+}
+
+.painel-escuro {
+	-fx-background-color: #231A36; 
+	-fx-border-color: #C9AE6A; 
+	-fx-border-radius: 14;
+	-fx-background-radius: 14; 
+	-fx-padding: 24; 
+}
+
+/* T13 - Botão de revelar a mão */
+
+.botao-revelar {
+    -fx-background-color: #F3E4BC;
+    -fx-text-fill: #231A36;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 25px;
+    -fx-padding: 10px 28px;
+    -fx-cursor: hand;
+}
+
+.botao-revelar:hover {
+    -fx-background-color: #C9AE6A;
+}
