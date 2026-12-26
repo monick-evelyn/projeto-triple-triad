@@ -61,8 +61,7 @@ public class Jogador {
 
 	public Carta jogarCarta(int indice) {
 		if (indice < 0 || indice >= mao.size()) {
-			System.out.println("O indice é invalido");
-			return null;
+			throw new IllegalArgumentException("ERRO: O indice é invalido");
 		}
 		Carta carta = mao.remove(indice);
 		return carta;
