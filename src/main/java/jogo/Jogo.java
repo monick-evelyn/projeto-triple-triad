@@ -71,6 +71,9 @@ public class Jogo {
 
 	public void distribuirCartas() {
 		Jogador.distribuirCartas(baralho, jogador1, jogador2, random);
+		
+		//DEMONSTRAÇÃO:
+		//Jogador.distribuirNaOrdem(baralho, jogador1, jogador2);
 	}
 
 	public void trocarJogador() {
