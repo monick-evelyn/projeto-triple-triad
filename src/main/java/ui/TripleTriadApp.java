@@ -25,6 +25,7 @@ public class TripleTriadApp extends Application {
         navegador.carregarBaralho(baralho);
         
         navegador.irParaMenu();
+        palco.setMinWidth(1000); palco.setMinHeight(680);
         palco.setTitle("Triple Triad");
         palco.setScene(cena);
         palco.show();

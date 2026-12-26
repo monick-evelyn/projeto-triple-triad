@@ -61,6 +61,6 @@ public class RegraPlus implements Regra {
 
 	@Override
 	public String getNome() {
-		return "Plus!";
+		return "Plus";
 	}
 }
