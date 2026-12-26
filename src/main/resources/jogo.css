@@ -225,3 +225,43 @@
     -fx-font-weight: bold;
     -fx-text-fill: #F3E4BC;
 }
+
+/* T9 - Resultado */
+.tela { 
+	-fx-background-color: #4A3B5E; 
+	-fx-border-color: #C9AE6A; 
+	-fx-border-width: 3; 
+	-fx-padding: 24; 
+}
+	
+.titulo { 
+	-fx-font-family: "Cinzel", "Georgia"; 
+	-fx-font-size: 52px; -fx-text-fill: #F3E4BC; 
+}
+
+.titulo-secao { 
+	-fx-font-family: "Cinzel", "Georgia"; 
+	-fx-font-size: 40px; 
+	-fx-text-fill: #F3E4BC; 
+}
+
+.placar { 
+	-fx-font-size: 54px; 
+	-fx-font-weight: bold; 
+}
+
+.placar-azul {
+	-fx-text-fill: #A8C8F0;
+}
+
+.placar-vermelho {
+	-fx-text-fill: #F2B3AA;
+}
+
+.painel-escuro {
+	-fx-background-color: #231A36; 
+	-fx-border-color: #C9AE6A; 
+	-fx-border-radius: 14;
+	-fx-background-radius: 14; 
+	-fx-padding: 24; 
+}

@@ -74,7 +74,6 @@ public class Jogo {
 		} else {
 			jogadorAtual = jogador2;
 		}
-		//System.out.println("O jogador que começa é: " + jogadorAtual.getNome());
 	}
 
 	public void distribuirCartas() {
@@ -106,49 +105,6 @@ public class Jogo {
 			throw new IllegalAccessException("Pontuação inválida: a soma dos pontos deve ser 10.");
 		}
 	}
-
-	//TODO: Apagar métodos
-		/*
-		private Carta escolherCarta() {
-			Tela.desenharMaoOponente(oponente(), config.isThreeOpen());
-			Tela.desenharMao(jogadorAtual);
-			int indice = Entrada.lerInteiro("Qual carta deseja escolher: ", 1, jogadorAtual.getMao().size());
-			return jogadorAtual.jogarCarta(indice - 1);
-		}
-
-		private int escolherCelula() {
-			int escolhaCelula = Entrada.lerInteiro("Qual célula deseja escolher: ", 1, 9);
-			while (!tabuleiro.getCelula(escolhaCelula).estaVazia()) {
-				System.out.println("A célula está ocupada, escolha outra: ");
-				escolhaCelula = Entrada.lerInteiro("Qual célula deseja escolher: ", 1, 9);
-			}
-			return escolhaCelula;
-		}
-		*/
-	
-	//TODO: Apagar metodo
-	/*
-	@SuppressWarnings("unused")
-	private void jogarTurno() throws Exception {
-		Tela.mostrarRegras(config);
-		Tela.desenharTabuleiro(tabuleiro, jogador1, jogador2);
-
-		Carta carta = escolherCarta();
-		int posicao = escolherCelula();
-
-		tabuleiro.colocarCarta(posicao, carta, jogadorAtual);
-
-		List<Integer> capturadas = motor.aplicar(tabuleiro, posicao, jogadorAtual);
-		atualizarPontuacao(capturadas.size());
-		if (!capturadas.isEmpty()) {
-			Tela.mostrarJogada(jogadorAtual.getNome(), capturadas.size(), motor.getRegrasAtivadas(),
-					motor.getCapturasEmCadeia());
-		}
-		
-		if (jogador1.getPontos() != 10 && jogador2.getPontos() != 10) {
-			Tela.desenharPlacar(jogador1, jogador2);
-		}
-	}*/
 	
 	public List<Integer> jogar(int indiceCarta, int posicao) throws Exception {
 	    if (terminou()) {
@@ -171,11 +127,6 @@ public class Jogo {
 	    }
 	    return capturadas;
 	}
-	
-	/* TODO: Apagar metodo
-	public void finalizar() {
-		Tela.mostrarResultado(tabuleiro, jogador1, jogador2, getVencedor());
-	}*/
 	
 	public boolean terminou() {
 	    return tabuleiro.estaCheio();

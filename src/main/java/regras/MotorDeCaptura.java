@@ -73,18 +73,4 @@ public class MotorDeCaptura {
 	private void trocarDono(Celula celula, Jogador jogador) {
 		celula.trocarDono(jogador);
 	}
-
-	/*
-	private void capturarEmCadeia(Tabuleiro tabuleiro, int posicao, Jogador jogador, List<Integer> viraramCombo) throws Exception {
-		for (int vizinha : basica.capturas(tabuleiro, posicao, jogador)) {
-			Celula celula = tabuleiro.getCelula(vizinha);
-
-			if (celula.getDono() != jogador) {
-				trocarDono(celula, jogador);
-				viraramCombo.add(vizinha);
-				capturasEmCadeia++;
-				capturarEmCadeia(tabuleiro, vizinha, jogador, viraramCombo);
-			}
-		}
-	}*/
 }
