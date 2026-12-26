@@ -265,3 +265,19 @@
 	-fx-background-radius: 14; 
 	-fx-padding: 24; 
 }
+
+/* T13 - Botão de revelar a mão */
+
+.botao-revelar {
+    -fx-background-color: #F3E4BC;
+    -fx-text-fill: #231A36;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 25px;
+    -fx-padding: 10px 28px;
+    -fx-cursor: hand;
+}
+
+.botao-revelar:hover {
+    -fx-background-color: #C9AE6A;
+}
