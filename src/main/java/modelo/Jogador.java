@@ -111,4 +111,13 @@ public class Jogador {
 		}
 		return false;
 	}
+	
+	//DEMONSTRAÇÃO
+	/*
+	public static void distribuirNaOrdem(List<Carta> baralho, Jogador j1, Jogador j2) {
+	    for (int i = 0; i < 5; i++) {
+	        j1.mao.add(baralho.get(i));
+	        j2.mao.add(baralho.get(i + 5));
+	    }
+	}*/
 }

@@ -20,7 +20,10 @@ public class TripleTriadApp extends Application {
     	Scene cena = new Scene(new StackPane(), 1100, 720);
         cena.getStylesheets().add(getClass().getResource("/jogo.css").toExternalForm());
         Navegador navegador = new Navegador(cena);
+        
         List<Carta> baralho = LeitorCSV.lerDoRecurso("/cards.csv");
+        //DEMOSTRAÇÃO:
+        //List<Carta> baralho = LeitorCSV.lerDoRecurso("/cardsApresentacao.csv");
 
         navegador.carregarBaralho(baralho);
         

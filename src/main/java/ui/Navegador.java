@@ -48,7 +48,8 @@ public class Navegador {
             jogo.iniciar();
             cena.setRoot(new PartidaView(jogo, this));
         } catch (Exception e) {
-            Alert alerta = new Alert(Alert.AlertType.ERROR);            alerta.setTitle("Erro!");
+            Alert alerta = new Alert(Alert.AlertType.ERROR);
+            alerta.setTitle("Erro!");
             alerta.setHeaderText("Não foi possível iniciar a partida");
             alerta.setContentText(e.getMessage());
             alerta.showAndWait();
