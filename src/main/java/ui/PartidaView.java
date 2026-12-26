@@ -20,11 +20,15 @@ public class PartidaView extends BorderPane {
 	private final Label vez = new Label();
 	private final Label aviso = new Label();
 	private int cartaEscolhida = -1;
+	
+	private boolean maoRevelada = true;
+	private final Button btnRevelar = new Button();
 
 	public PartidaView(Jogo jogo, Navegador navegador) {
 		this.jogo = jogo;
 		this.navegador = navegador;
 		this.getStyleClass().add("menu");
+		
 
 		this.tabuleiro = new TabuleiroView(posicao -> aoClicarCelula(posicao));
 		mao1 = new MaoView(i -> aoClicarCarta(jogo.getJogador1(), i));
@@ -62,15 +66,28 @@ public class PartidaView extends BorderPane {
 		nova.getStyleClass().add("menu-botao");
 		nova.setOnAction(e -> navegador.irParaCadastro());
 
+		btnRevelar.setText("Mostrar minha mão");
+		btnRevelar.getStyleClass().add("botao-revelar");
+		btnRevelar.setOnAction(e -> {
+			maoRevelada = true;
+			atualizar();
+		});
+
 		BorderPane base = new BorderPane();
 		base.setLeft(regras);
+		base.setCenter(btnRevelar);
 		base.setRight(nova);
 		setBottom(base);
-
+		
 		atualizar();
 	}
 
 	private void aoClicarCelula(int posicao){
+		if (!maoRevelada) {
+			aviso.setText("Clique em \"mostrar minha mão\" primeiro.");
+			return;
+		}
+		
 		if (cartaEscolhida < 0) {
 			aviso.setText("Escolha uma carta primeiro.");
 			return;
@@ -84,6 +101,7 @@ public class PartidaView extends BorderPane {
 		}
 		
 		cartaEscolhida = -1;
+		maoRevelada = false;  //mão fecha pro próximo jogador
 		atualizar();
 		
 		//Vai para tela de resultado
@@ -93,7 +111,7 @@ public class PartidaView extends BorderPane {
 	}
 
 	private void aoClicarCarta(Jogador dono, int indice) {
-		if (dono != jogo.getJogadorAtual()) {
+		if (dono != jogo.getJogadorAtual() || !maoRevelada) {
 			return; // só a mão de quem joga reage
 		}
 
@@ -105,10 +123,17 @@ public class PartidaView extends BorderPane {
 	private void atualizar() {
 		boolean vezDoJ1 = jogo.getJogadorAtual() == jogo.getJogador1();
 		boolean threeOpenAtiva = jogo.getConfig().isThreeOpen();
+		
+		boolean abrirMao1 = vezDoJ1 && maoRevelada;
+		boolean abrirMao2 = !vezDoJ1 && maoRevelada;
+		
+		btnRevelar.setText("Sou " + jogo.getJogadorAtual().getNome() + ", mostrar minha mão");
+		btnRevelar.setVisible(!maoRevelada && !jogo.terminou());
+		btnRevelar.setManaged(!maoRevelada && !jogo.terminou());
 
 		tabuleiro.atualizar(jogo);
-		mao1.atualizar(jogo.getJogador1(), true, vezDoJ1, threeOpenAtiva, vezDoJ1 ? cartaEscolhida : -1);
-		mao2.atualizar(jogo.getJogador2(), false, !vezDoJ1, threeOpenAtiva, vezDoJ1 ? -1 : cartaEscolhida);
+		mao1.atualizar(jogo.getJogador1(), true, abrirMao1, threeOpenAtiva, vezDoJ1 ? cartaEscolhida : -1);
+		mao2.atualizar(jogo.getJogador2(), false, abrirMao2, threeOpenAtiva, vezDoJ1 ? -1 : cartaEscolhida);
 
 		placar1.setText(String.valueOf(jogo.getJogador1().getPontos()));
 		placar2.setText(String.valueOf(jogo.getJogador2().getPontos()));
