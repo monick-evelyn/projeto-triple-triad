@@ -2,6 +2,7 @@ package ui;
 
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 
 import java.util.List;
@@ -26,6 +27,8 @@ public class PartidaView extends BorderPane {
 	
 	private boolean maoRevelada = false;
 	private final Button btnRevelar = new Button();
+	
+	private final Button btnResultado = new Button("Ver resultado");
 
 	public PartidaView(Jogo jogo, Navegador navegador) {
 		this.jogo = jogo;
@@ -78,10 +81,15 @@ public class PartidaView extends BorderPane {
 			aviso.setText("Escolha uma carta da sua mão.");
 			atualizar();
 		});
+		
+		btnResultado.getStyleClass().add("botao-revelar");
+		btnResultado.setOnAction(e -> navegador.irParaResultado(jogo));
+		btnResultado.setVisible(false);
+		btnResultado.setManaged(false);
 
 		BorderPane base = new BorderPane();
 		base.setLeft(regras);
-		base.setCenter(btnRevelar);
+		base.setCenter(new StackPane(btnRevelar, btnResultado));
 		base.setRight(nova);
 		setBottom(base);
 		
@@ -111,11 +119,6 @@ public class PartidaView extends BorderPane {
 		maoRevelada = false;  //mão fecha pro próximo jogador
 		atualizar();
 		aviso.setText(descreverJogada(capturadas.size())); 
-		
-		//Vai para tela de resultado
-		if (jogo.terminou()) {
-			navegador.irParaResultado(jogo);
-		}
 	}
 
 	private void aoClicarCarta(Jogador dono, int indice) {
@@ -148,6 +151,11 @@ public class PartidaView extends BorderPane {
 		placar2.setText(String.valueOf(jogo.getJogador2().getPontos()));
 
 		vez.setText("VEZ DE " + jogo.getJogadorAtual().getNome().toUpperCase());
+		
+		boolean fim = jogo.terminou();
+		btnResultado.setVisible(fim);
+		btnResultado.setManaged(fim);
+		vez.setText(fim ? "FIM DE PARTIDA" : "VEZ DE " + jogo.getJogadorAtual().getNome().toUpperCase());
 	}
 	
 	private String descreverJogada(int totalCapturadas) {
