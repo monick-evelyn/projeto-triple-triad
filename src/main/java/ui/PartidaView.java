@@ -40,7 +40,6 @@ public class PartidaView extends BorderPane {
 		mao1 = new MaoView(i -> aoClicarCarta(jogo.getJogador1(), i));
 		mao2 = new MaoView(i -> aoClicarCarta(jogo.getJogador2(), i));
 
-		// TOPO: placar + vez
 		placar1.getStyleClass().add("placar");
 		placar2.getStyleClass().add("placar");
 		vez.getStyleClass().add("menu-titulo");
@@ -65,7 +64,6 @@ public class PartidaView extends BorderPane {
 		setLeft(mao1);
 		setRight(mao2);
 
-		// BASE: regras ativas + nova partida
 		Label regras = new Label("Same · Plus · Combo · Three Open");
 		regras.getStyleClass().add("partida-texto");
 		Button nova = new Button("Nova partida");
@@ -116,14 +114,14 @@ public class PartidaView extends BorderPane {
 		}
 		
 		cartaEscolhida = -1;
-		maoRevelada = false;  //mão fecha pro próximo jogador
+		maoRevelada = false; 
 		atualizar();
 		aviso.setText(descreverJogada(capturadas.size())); 
 	}
 
 	private void aoClicarCarta(Jogador dono, int indice) {
 		if (dono != jogo.getJogadorAtual() || !maoRevelada) {
-			return; // só a mão de quem joga reage
+			return;
 		}
 
 		cartaEscolhida = indice;
@@ -162,7 +160,7 @@ public class PartidaView extends BorderPane {
 		if (totalCapturadas == 0) {
 			return "Nenhuma captura.";
 		}
-		String regras = String.join(" + ", jogo.getRegrasAtivadas());   //Ex.: "Básica + Combo"
+		String regras = String.join(" + ", jogo.getRegrasAtivadas()); 
 		String cartas = (totalCapturadas == 1) ? "1 carta capturada." : totalCapturadas + " cartas capturadas.";
 		return regras + ": " + cartas;
 	}
