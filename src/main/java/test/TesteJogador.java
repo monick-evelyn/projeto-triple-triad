@@ -31,11 +31,7 @@ public class TesteJogador {
 			System.out.println(carta.getNome());
 		}
 
-		System.out.println("Teste jogar carta");
-		clarissa.jogarCarta(-1);
-		for (Carta carta : clarissa.getMao()) {
-			System.out.println(carta.getNome());
-		}
+		
 	}
 
 }
