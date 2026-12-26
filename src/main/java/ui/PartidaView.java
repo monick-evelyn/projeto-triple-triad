@@ -21,7 +21,7 @@ public class PartidaView extends BorderPane {
 	private final Label aviso = new Label();
 	private int cartaEscolhida = -1;
 	
-	private boolean maoRevelada = true;
+	private boolean maoRevelada = false;
 	private final Button btnRevelar = new Button();
 
 	public PartidaView(Jogo jogo, Navegador navegador) {
