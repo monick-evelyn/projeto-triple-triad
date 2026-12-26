@@ -249,12 +249,12 @@
 }
 	
 .titulo { 
-	-fx-font-family: "Cinzel", "Georgia"; 
+	-fx-font-family: "Georgia"; 
 	-fx-font-size: 52px; -fx-text-fill: #F3E4BC; 
 }
 
 .titulo-secao { 
-	-fx-font-family: "Cinzel", "Georgia"; 
+	-fx-font-family: "Georgia"; 
 	-fx-font-size: 40px; 
 	-fx-text-fill: #F3E4BC; 
 }
