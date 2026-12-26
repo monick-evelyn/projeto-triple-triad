@@ -1,3 +1,7 @@
+.root {
+	-fx-font-family: "Georgia";
+}
+
 /* T3 - Menu principal */
 
 .menu {
@@ -65,7 +69,7 @@
 }
 
 .partida-texto {
-    -fx-font-size: 22px;
+    -fx-font-size: 20px;
     -fx-text-fill: #F3E4BC;
 }
 
@@ -197,10 +201,12 @@
     -fx-background-color: #231A36;
     -fx-background-radius: 4px;
     -fx-padding: 1px;
+	-fx-background-radius: 6px;
 }
 
 .carta .carta-valores .label {
     -fx-text-fill: #F3E4BC;
+	-fx-font-size: 12px;
 }
 
 /* T6 - Tabuleiro */
@@ -226,6 +232,14 @@
     -fx-text-fill: #F3E4BC;
 }
 
+.placar-azul {
+	-fx-text-fill: #A8C8F0;
+}
+
+.placar-vermelho {
+	-fx-text-fill: #F2B3AA;
+}
+
 /* T9 - Resultado */
 .tela { 
 	-fx-background-color: #4A3B5E; 
@@ -243,19 +257,6 @@
 	-fx-font-family: "Cinzel", "Georgia"; 
 	-fx-font-size: 40px; 
 	-fx-text-fill: #F3E4BC; 
-}
-
-.placar { 
-	-fx-font-size: 54px; 
-	-fx-font-weight: bold; 
-}
-
-.placar-azul {
-	-fx-text-fill: #A8C8F0;
-}
-
-.placar-vermelho {
-	-fx-text-fill: #F2B3AA;
 }
 
 .painel-escuro {

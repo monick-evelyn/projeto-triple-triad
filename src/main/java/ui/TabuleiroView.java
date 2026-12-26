@@ -24,7 +24,7 @@ public class TabuleiroView extends GridPane {
             
             final int posicao = pos;
             celula.setOnMouseClicked(e -> {
-                if (celula.getChildren().isEmpty()) { //bloqueia célula ocupada
+                if (celula.getChildren().isEmpty()) {
                     aoClicar.accept(posicao);
                 }
             });
