@@ -92,8 +92,7 @@ public class RegrasView extends VBox {
         + "Cada captura soma 1 ponto ao jogador "
         + "e retira 1 ponto do adversário. "
         + "Vence quem tiver mais pontos ao final da partida. "
-        + "Em caso de igualdade, vence quem possuir mais células "
-        + "no tabuleiro. Se a igualdade persistir, ocorre um empate."
+        + "Se os dois terminarem com 5 pontos, ou com a mesma pontuação, é empate."
         );
 
         pontuacao.setWrapText(true);

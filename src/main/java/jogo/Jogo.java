@@ -42,14 +42,7 @@ public class Jogo {
 	public Jogador getVencedor() { //Pega pela pontuação 
 		if (jogador1.getPontos() > jogador2.getPontos()) return jogador1;
 	    if (jogador2.getPontos() > jogador1.getPontos()) return jogador2;
-	    
-	    //Empata quem tiver mais celulas
-	    //Pode ser retirado
-	    int celulasJ1 = tabuleiro.contarCelulas(jogador1);
-		int celulasJ2 = tabuleiro.contarCelulas(jogador2);
-
-		if (celulasJ1 > celulasJ2) return jogador1;
-		if (celulasJ2 > celulasJ1) return jogador2;
+		
 		return null;
 	}
 
