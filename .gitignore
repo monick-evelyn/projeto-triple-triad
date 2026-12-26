@@ -29,5 +29,6 @@ replay_pid*
 .classpath
 .project
 
+#config
 .settings
 .vscode
