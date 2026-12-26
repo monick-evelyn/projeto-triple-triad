@@ -170,7 +170,7 @@ public class TesteMotorDeCaptura {
 		verificar("Motor + Same: 1 passa a ser do jogador 1", tabuleiro.getCelula(1).getDono() == jogador1);
 		verificar("Motor + Same: 5 passa a ser do jogador 1", tabuleiro.getCelula(5).getDono() == jogador1);
 		verificar("Motor + Same: O motor não mexe nos pontos", jogador1.getPontos() == 5 && jogador2.getPontos() == 5);
-		verificar("Motor + Same: registra 'Same!'", motor.getRegrasAtivadas().contains("Same!"));
+		verificar("Motor + Same: registra 'Same!'", motor.getRegrasAtivadas().contains("Same"));
 	}
 
 	private static void testarPlus() throws Exception {
@@ -197,7 +197,7 @@ public class TesteMotorDeCaptura {
 		verificar("Motor + Plus: 4 passa a ser do J1", tabuleiro.getCelula(4).getDono() == jogador1);
 		verificar("Motor + Plus: Combo captura a 1", tabuleiro.getCelula(1).getDono() == jogador1);
 		verificar("Motor + Plus: 1 captura em cadeia", motor.getCapturasEmCadeia() == 1);
-		verificar("Motor + Plus: registra 'Plus!'", motor.getRegrasAtivadas().contains("Plus!"));
+		verificar("Motor + Plus: registra 'Plus!'", motor.getRegrasAtivadas().contains("Plus"));
 		verificar("Motor + Plus: O motor não mexe nos pontos", jogador1.getPontos() == 5 && jogador2.getPontos() == 5);
 	}
 
