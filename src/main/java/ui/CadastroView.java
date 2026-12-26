@@ -28,6 +28,7 @@ public class CadastroView extends VBox{
         VBox painelJogador1 = new VBox(10);
         painelJogador1.setAlignment(Pos.CENTER);
         painelJogador1.getStyleClass().add("painel-jogador1");
+        
         Label tituloJogador1 = new Label("Jogador 1");
         campoNome1 = new TextField();
         campoNome1.setPromptText("Digite seu nome: ");

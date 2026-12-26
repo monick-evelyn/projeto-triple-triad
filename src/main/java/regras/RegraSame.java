@@ -53,7 +53,7 @@ public class RegraSame implements Regra{
 
 	@Override
 	public String getNome() {
-		return "Same!";
+		return "Same";
 	}
 
 }
