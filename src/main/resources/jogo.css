@@ -201,10 +201,12 @@
     -fx-background-color: #231A36;
     -fx-background-radius: 4px;
     -fx-padding: 1px;
+	-fx-background-radius: 6px;
 }
 
 .carta .carta-valores .label {
     -fx-text-fill: #F3E4BC;
+	-fx-font-size: 12px;
 }
 
 /* T6 - Tabuleiro */
