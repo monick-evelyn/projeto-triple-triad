@@ -38,11 +38,11 @@ public class ResultadoView extends StackPane {
         placar.setAlignment(Pos.CENTER);
 
         Button denovo = new Button("Jogar novamente");
-        denovo.getStyleClass().add("botao-principal");
+        denovo.getStyleClass().add("menu-botao");
         denovo.setOnAction(e -> nav.novaPartida(j1.getNome(), j2.getNome()));
         
         Button menu = new Button("Voltar ao menu");
-        menu.getStyleClass().add("botao-contorno");
+        menu.getStyleClass().add("menu-botao");
         menu.setOnAction(e -> nav.irParaMenu());
 
         VBox cartao = new VBox(18, titulo, placar, new HBox(14, denovo, menu));

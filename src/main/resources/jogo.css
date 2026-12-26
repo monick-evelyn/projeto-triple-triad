@@ -250,42 +250,12 @@
 	-fx-font-weight: bold; 
 }
 
-.botao-principal { 
-	-fx-background-color: #F3E4BC; 
-	-fx-text-fill: #231A36; 
-	-fx-background-radius: 30;
-	-fx-padding: 10 40; 
-	-fx-font-size: 17px; 
-	-fx-cursor: hand; 
+.placar-azul {
+	-fx-text-fill: #A8C8F0;
 }
 
-.botao-principal:disabled { 
-	-fx-opacity: 0.4; 
-}
-
-.botao-contorno { 
-	-fx-background-color: transparent; 
-	-fx-text-fill: #C9AE6A; 
-	-fx-border-color: #C9AE6A;
-	-fx-border-radius: 30; 
-	-fx-background-radius: 30; 
-	-fx-padding: 10 40; 
-	-fx-font-size: 17px; 
-	-fx-cursor: hand; 
-}
-	
-.pilula { 
-	-fx-background-color: transparent; 
-	-fx-text-fill: #C9AE6A; 
-	-fx-border-color: #C9AE6A;
-	-fx-border-radius: 20; 
-	-fx-background-radius: 20; 
-	-fx-padding: 6 18; 
-}
-
-.pilula:selected { 
-	-fx-background-color: #F3E4BC; 
-	-fx-text-fill: #231A36; 
+.placar-vermelho {
+	-fx-text-fill: #F2B3AA;
 }
 
 .painel-escuro {
@@ -294,25 +264,4 @@
 	-fx-border-radius: 14;
 	-fx-background-radius: 14; 
 	-fx-padding: 24; 
-}
-
-.cartao-jogador {
-	-fx-background-radius: 14; 
-	-fx-border-radius: 14; 
-	-fx-border-width: 2; 
-	-fx-padding: 20; 
-}
-
-.cartao-azul {
-	-fx-background-color: #A8C8F0;
-	-fx-border-color: #3D6FC4; 
-}
-
-.cartao-vermelho {
-	-fx-background-color: #F2B3AA;
-	-fx-border-color: #C8453D;
-}
-
-.cartao-jogador .label {
-	-fx-text-fill: #231A36;
 }
